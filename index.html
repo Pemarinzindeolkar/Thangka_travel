@@ -18,7 +18,9 @@
    LAYOUT laptop: full-bleed scene, title bottom-left on the forest; phone: same scene sliced centre, title stacked at bottom */
 :root{color-scheme:light;--bg:#fff;--ink:#14213d;--mut:#55627a;--sur:#f2f6fb;--sur2:#e8eff8;--line:#dde5ef;--navy:#1b3766;--navy2:#13284f;--gold:#c9a14a;--gold2:#ddb963;--gold-ink:#8f6c1c;--acc:var(--gold);--focus:#3d6fc4;--link:#1f4f9e;--pri:#1b3766;--pri-ink:#fff;--pri-hov:#264a85}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+[id]{scroll-margin-top:76px}
+html:has(dialog[open]){overflow:hidden}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Outfit,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.05;letter-spacing:-.02em;margin:0}
 h2{font-size:clamp(32px,4.4vw,52px)}
@@ -89,10 +91,10 @@ a{color:inherit}
 .chip{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:3px 11px;white-space:nowrap}
 .more{margin-top:auto;align-self:flex-start;background:none;border:0;color:var(--link);font:600 16px Outfit,sans-serif;cursor:pointer;padding:10px 0;min-height:44px}
 .note{font-size:14px;color:var(--mut);margin-top:20px}
-dialog{border:0;border-radius:22px;padding:0;width:min(640px,calc(100% - 32px));max-height:86svh;background:var(--bg);color:var(--ink)}
+dialog{border:0;border-radius:22px;padding:0;width:min(640px,calc(100% - 32px));max-height:86svh;background:var(--bg);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
 dialog::backdrop{background:rgba(5,10,22,.65)}
 .dl{padding:28px}
-.dl .x{float:right;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--sur);color:var(--ink);font-size:20px;cursor:pointer}
+.dl .x{float:right;position:sticky;top:0;z-index:1;margin-left:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--sur);color:var(--ink);font-size:20px;cursor:pointer}
 .day{display:grid;grid-template-columns:4.2em 1fr;gap:4px 14px;padding:14px 0;border-top:1px solid var(--line)}
 .day b{color:var(--link);white-space:nowrap}
 .route{background:var(--sur)}
@@ -105,7 +107,7 @@ dialog::backdrop{background:rgba(5,10,22,.65)}
 .panel p{margin:0;color:#d5deea}
 .panel .chip{background:transparent;border-color:rgba(255,255,255,.35);color:#fff}
 .stops{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.stops button,.tabs button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Outfit,sans-serif;cursor:pointer;white-space:nowrap}
+.stops button,.tabs button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Outfit,sans-serif;cursor:pointer;white-space:nowrap;flex:none}
 .stops button[aria-pressed=true],.tabs button[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
 .agrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
 .agrid p{color:var(--mut);margin:16px 0 0}
@@ -152,11 +154,63 @@ footer a:hover{color:var(--gold2)}
 .copy{border-top:1px solid rgba(255,255,255,.12);margin-top:36px;padding-top:20px;font-size:14px}
 .fab{background:var(--navy);color:#fff;position:fixed;z-index:40;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 8px 20px -8px rgba(0,0,0,.45);transform:translateY(160%);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
 .fab.show{transform:none}
+.menu-open .fab{transform:translateY(160%)}
+.burger .ic-x,.burger[aria-expanded=true] .ic-m{display:none}
+.burger[aria-expanded=true] .ic-x{display:block}
+.links .mcta{display:none}
 html.js .rv{opacity:0;transform:translateY(32px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
 html.js .rv.on{opacity:1;transform:none}
 @media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rgrid,.agrid,.cgrid{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}}
-@media(max-width:860px){.burger{display:inline-flex;align-items:center;justify-content:center}.links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:#fff;border-radius:16px;padding:10px;box-shadow:0 16px 32px -16px rgba(20,33,61,.4)}.links a{color:var(--navy2)!important}.links.open{display:flex}.links a{padding:12px 14px}.nav .pri{display:none}}
-@media(max-width:620px){.grid{grid-template-columns:1fr}.card:first-child{grid-column:auto}.card:first-child .art{height:210px}.mv,.inc,form{grid-template-columns:1fr}.fig{min-height:300px}.hero p{font-size:16px}}
+@media(max-width:860px){.burger{display:inline-flex;align-items:center;justify-content:center}.links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:#fff;border-radius:16px;padding:10px;box-shadow:0 16px 32px -16px rgba(20,33,61,.4)}.links a{color:var(--navy2)!important}.links.open{display:flex}.links a{padding:12px 14px}.nav>.in>.pri{display:none}
+  .links{max-height:calc(100svh - 84px);overflow-y:auto}.links a{min-height:48px;display:flex;align-items:center;font-size:17px}
+  .links .mcta{display:flex;justify-content:center;margin-top:6px;background:var(--navy);color:#fff!important;border-radius:99px}}
+@media(hover:none){.btn:hover,.card:hover,.tile:hover{transform:none;box-shadow:none}.card:hover .art svg,.card:hover .art img{transform:none}}
+@media(max-width:620px){
+  body{font-size:16px}
+  h2{font-size:clamp(28px,8.4vw,36px)}
+  .lead{font-size:16px}
+  .band{padding-block:52px}
+  .hero{min-height:560px}
+  .hero h1{font-size:clamp(30px,9vw,38px)}
+  .hero p{font-size:16px;margin:12px 0 20px}
+  .hero .btns .btn{flex:1 1 auto;justify-content:center}
+  .stats .in{grid-template-columns:1fr 1fr;gap:24px 16px}
+  .stat b{font-size:clamp(28px,8.5vw,36px)}
+  .stat span{font-size:14px;line-height:1.45}
+  .head .btn{width:100%;justify-content:center}
+  .grid{grid-template-columns:1fr;gap:18px;margin-top:28px}
+  .card:first-child{grid-column:auto}
+  .art,.card:first-child .art{height:190px}
+  .cb{padding:18px 18px 12px}
+  .rgrid{gap:18px;margin-top:24px}
+  .fig{min-height:260px}
+  .panel{padding:22px}
+  .stops{gap:6px}
+  .stops button{padding:0 14px;font-size:14px}
+  .mv{grid-template-columns:1fr}
+  .inc{grid-template-columns:1fr;gap:12px}
+  .tile{display:grid;grid-template-columns:44px 1fr;gap:2px 14px;padding:16px 18px;align-items:start}
+  .tile svg{width:44px;height:44px;margin:0;grid-row:span 2}
+  .tile h3{font-size:19px}
+  .tile p{margin:0}
+  .tabs{flex-wrap:wrap;overflow:visible;gap:6px;margin-top:24px}
+  .tabs button{min-height:40px;padding:0 14px;font-size:14px}
+  .tp{margin-top:20px;gap:18px}
+  dialog{width:calc(100% - 20px);max-height:90svh;border-radius:18px}
+  .dl{padding:20px}
+  .dl h3{font-size:24px!important}
+  .day{grid-template-columns:1fr;gap:2px;padding:12px 0}
+  .dl .btn{width:100%;justify-content:center}
+  .ci{gap:14px;margin-top:22px}
+  .ci a{display:inline-block;padding:5px 0}
+  form{grid-template-columns:1fr 1fr;gap:14px;padding:20px 16px}
+  form .wide{grid-column:1/-1}
+  form .btn{width:100%;justify-content:center;min-height:52px}
+  input,select,textarea{padding:12px}
+  .fgrid{gap:24px}
+  .fab{min-height:44px;padding:0 18px;font-size:15px}
+}
+@media(max-width:360px){.stats .in{grid-template-columns:1fr}form{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 
@@ -165,9 +219,9 @@ html.js .rv.on{opacity:1;transform:none}
 <nav class="nav" id="nav">
   <div class="in">
     <a class="brand" href="#top"><img src="images/logo.webp" alt="Thangka Travel home" width="1128" height="418"></a>
-    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="links"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="links"><svg class="ic-m" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="ic-x" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="links" id="links">
-      <a href="#tours">Tours</a><a href="#route">Destinations</a><a href="#about">About</a><a href="#guide">Travel guide</a><a href="#contact">Contact</a>
+      <a href="#tours">Tours</a><a href="#route">Destinations</a><a href="#about">About</a><a href="#guide">Travel guide</a><a href="#contact">Contact</a><a class="mcta" href="#contact">Plan my trip</a>
     </div>
     <a class="btn pri" href="#contact">Plan my trip</a>
   </div>
@@ -328,10 +382,10 @@ html.js .rv.on{opacity:1;transform:none}
       </ul>
     </div>
     <form id="form" class="rv" novalidate>
-      <label>Name<input id="f-name" name="name" required autocomplete="name"></label>
-      <label>Email<input id="f-email" name="email" type="email" required autocomplete="email"></label>
+      <label class="wide">Name<input id="f-name" name="name" required autocomplete="name"></label>
+      <label class="wide">Email<input id="f-email" name="email" type="email" required autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false"></label>
       <label>Travel month<input id="f-month" name="month" type="month"></label>
-      <label>Travellers<input id="f-pax" name="pax" type="number" min="1" value="2"></label>
+      <label>Travellers<input id="f-pax" name="pax" type="number" min="1" value="2" inputmode="numeric"></label>
       <label class="full">Interested in<select id="f-tour" name="tour"></select></label>
       <label class="full">Message<textarea id="f-msg" name="msg" maxlength="1000" placeholder="Pace, interests, hotel style, anything we should know"></textarea></label>
       <div class="full"><button class="btn pri" type="submit">Send enquiry</button></div>
@@ -385,8 +439,9 @@ const heroPhoto=$('#heroPhoto');
 const back=$('#back'),front=$('#front'),word=$('#word'),nav=$('#nav'),fab=$('#fab'),hero=$('#top');
 {const ok=()=>hero.classList.add('has-photo');if(heroPhoto.complete)heroPhoto.naturalWidth?ok():heroPhoto.remove();else{heroPhoto.addEventListener('load',ok);heroPhoto.addEventListener('error',()=>heroPhoto.remove())}}
 let mx=0,my=0,tick=false;
+const nearEnd=new Set(); /* hide the floating button once the form or footer is on screen, so it never covers them */
 function frame(){tick=false;const y=scrollY,H=hero.offsetHeight;
-  nav.classList.toggle('solid',y>40);fab.classList.toggle('show',y>H*.8);
+  nav.classList.toggle('solid',y>40);fab.classList.toggle('show',y>H*.8&&!nearEnd.size);
   if(reduce||y>H)return;
   back.style.transform=`translate3d(${mx*-8}px,${y*.35}px,0)`;
   word.style.transform=`translate3d(${mx*-18}px,${y*.55+my*-6}px,0)`;
@@ -397,8 +452,13 @@ addEventListener('scroll',req,{passive:true});
 hero.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1;req()});
 frame();
 const burger=$('#burger'),links=$('#links');
-burger.addEventListener('click',()=>{const o=links.classList.toggle('open');burger.setAttribute('aria-expanded',o);nav.classList.add('solid')});
-links.addEventListener('click',e=>{if(e.target.tagName==='A'){links.classList.remove('open');burger.setAttribute('aria-expanded',false)}});
+function menu(o){links.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Close menu':'Open menu');document.body.classList.toggle('menu-open',o);if(o)nav.classList.add('solid');else req()}
+burger.addEventListener('click',()=>menu(!links.classList.contains('open')));
+links.addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
+document.addEventListener('click',e=>{if(links.classList.contains('open')&&!nav.contains(e.target))menu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('open')){menu(false);burger.focus()}});
+const eio=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?nearEnd.add(e.target):nearEnd.delete(e.target));req()});
+eio.observe($('#form'));eio.observe(document.querySelector('footer'));
 
 /* reveal + counters */
 const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');rio.unobserve(e.target)}}),{threshold:.12});
