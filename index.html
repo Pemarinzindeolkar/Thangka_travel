@@ -488,10 +488,21 @@ tab(tabs[0]);
 
 /* form */
 const form=$('#form');
-form.addEventListener('submit',e=>{e.preventDefault();const nm=$('#f-name').value.trim(),em=$('#f-email').value.trim();
+const WEB3FORMS_KEY='c977f9f6-7c3e-4fdf-94c0-1a44442a4e70'; 
+form.addEventListener('submit',async e=>{e.preventDefault();const nm=$('#f-name').value.trim(),em=$('#f-email').value.trim();
   form.querySelector('.ok')?.remove();const p=document.createElement('p');p.className='ok';
   if(!nm||!/^\S+@\S+\.\S+$/.test(em)){p.textContent='Please add your name and a valid email so we can reply.';form.prepend(p);return}
-  p.textContent=`Thank you, ${nm}. This preview form is not connected to email yet, so please also write to info@thangkatravel.com.`;form.prepend(p)});
+  const btn=form.querySelector('button[type=submit]'),label=btn.textContent;btn.disabled=true;btn.textContent='Sending…';
+  try{
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:`New trip enquiry from ${nm}`,from_name:'Thangka Travel website',replyto:em,
+        name:nm,email:em,travel_month:$('#f-month').value||'Not given',travellers:$('#f-pax').value||'Not given',
+        interested_in:$('#f-tour').selectedOptions[0]?.text||'',message:$('#f-msg').value.trim()||'(no message)'})});
+    const d=await r.json();if(!r.ok||!d.success)throw new Error(d.message||'Send failed');
+    p.textContent=`Thank you, ${nm}. Your enquiry has been sent, and we will reply to ${em} soon, usually within a day.`;form.reset();
+  }catch(err){
+    p.textContent='Sorry, we could not send your enquiry just now. Please email us directly at info@thangkatravel.com.';
+  }finally{btn.disabled=false;btn.textContent=label;form.prepend(p)}});
 }
 </script>
 
